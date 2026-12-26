@@ -125,4 +125,4 @@ For technical details, see docs/FILLS.md for matching rules, docs/FEED.md for th
 
 ## Copyright and licensing
 
-Copyright (c) 2026 BoqiangChen815. You may use, modify and redistribute this project under your choice of MIT or GNU GPL version 3 only. The software comes without warranty. See LICENSE, LICENSE-MIT and LICENSE-GPL-3.0 in the project root for the full terms. External market data is subject to separate terms.
+Copyright (c) 2026 BoqiangSemtex. You may use, modify and redistribute this project under your choice of MIT or GNU GPL version 3 only. The software comes without warranty. See LICENSE, LICENSE-MIT and LICENSE-GPL-3.0 in the project root for the full terms. External market data is subject to separate terms.

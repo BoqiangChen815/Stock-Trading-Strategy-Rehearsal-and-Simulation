@@ -71,4 +71,4 @@ TradingSys   /   策略演练 Preview.10
 
 许可与版权
 
-Copyright (c) 2026 BoqiangChen815。你可以选择 MIT 或 GNU GPL 第 3 版（仅限此版本）使用、修改和分发本项目。软件按现状提供，不提供担保。完整条款见项目根目录中的 LICENSE、LICENSE-MIT 和 LICENSE-GPL-3.0。第三方行情数据适用各自的许可条款。
+Copyright (c) 2026 BoqiangSemtex。你可以选择 MIT 或 GNU GPL 第 3 版（仅限此版本）使用、修改和分发本项目。软件按现状提供，不提供担保。完整条款见项目根目录中的 LICENSE、LICENSE-MIT 和 LICENSE-GPL-3.0。第三方行情数据适用各自的许可条款。
