@@ -1,0 +1,28 @@
+# Build products and release packaging
+*.exe
+*.pdb
+*.zip
+RELEASE-MANIFEST.json
+docs/strategies.*.html
+
+# Local Python environment and caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local settings, exports and captured ticks
+.env
+.env.*
+*.lnk
+*.log
+*.csv
+Lab10-*.txt
+*.key
+*.pem
+*.pfx
+.vs/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
