@@ -4,7 +4,9 @@ TradingSys Strategy Lab · Preview.10  /  [简体中文](strategies.zh-CN.md)
 
 **Why did a stop at 29.80 produce a sale at 29.60?** In exercise 05, the price touches 29.80 and the lab keeps watching. A drop to 29.75 triggers a sell order. The next tick at 29.60 fills it. Use **Step** to see those three moments separately. The same distinction helps explain most results in the lab.
 
-> The lab starts offline. Orders, positions, and funds exist only in memory while this window is open. Even with live quotes enabled, the lab never reads a brokerage account or sends orders to a broker. All prices below are in US dollars. The examples use practice data.
+> **Disclaimer**　This lab is for education and practice only. It provides no investment advice. Even with read-only live quotes, all orders and fills are simulated locally. Hypothetical results cannot predict returns. Real trading can lead to losses. Check the provider’s terms before using or sharing third-party market data.
+
+The lab starts offline. It never reads a brokerage account or sends orders to a broker. Closing the window clears the orders, positions, and funds held in memory. All example prices are in US dollars.
 
 ## 1. Your first run
 
@@ -141,15 +143,17 @@ Each run lasts up to about 4 hours. A read error pauses the strategy. Reset and 
 
 ### B · Replay
 
-The built-in SOXL sample contains 25 observations over about 53 seconds starting at 15:50:25.606 Eastern time on December 15, 2026. Use it to practice orders. Choose a longer recording for lower low exercises over longer periods. **Next minute** advances through the end of the minute containing the next tick, processing up to 300 samples per batch.
+The built-in replay uses 25 hand-written synthetic ticks. SOXL is just a display label. The simulated clock runs from 10:00:00 to 10:01:36 Eastern time on December 14, 2026, with one tick every 4 seconds over 96 seconds. The first price is $30.00 and the last is $30.12. The prices are fictional and do not describe how SOXL traded.
 
-Use **Import CSV** to load a UTF-8 CSV file, preferably under 900 KB. Each file must contain one symbol and 2–12,000 data rows spanning at most 6 hours. Timestamps must increase strictly. Use 13-digit Unix milliseconds or ISO timestamps with a time zone. You can save this example as a CSV file.
+**Next minute** processes the remaining samples in the minute containing the next tick, up to 300 per batch. From the start of the built-in replay, one click takes you to 10:00:56 and the next takes you to the final tick. Use a longer series for lower low exercises over longer periods.
+
+Use **Import CSV** to load a UTF-8 CSV file, preferably under 900 KB. Each file must contain one symbol and 2–12,000 data rows spanning at most 6 hours. Timestamps must increase strictly. Use 13-digit Unix milliseconds or ISO timestamps with a time zone. The following separate CSV example uses the fictional symbol DEMO and synthetic prices.
 
 ```csv
 time,symbol,price
-2026-12-15T10:00:00-05:00,SOXL,30.00
-2026-12-15T10:00:05-05:00,SOXL,30.01
-2026-12-15T10:00:10-05:00,SOXL,30.02
+2026-12-14T10:00:00-05:00,DEMO,30.00
+2026-12-14T10:00:04-05:00,DEMO,30.01
+2026-12-14T10:00:08-05:00,DEMO,30.02
 ```
 
 The lab also accepts `time,price` and `time,open,high,low,close`. Enter the symbol in the app if the file omits it. For OHLC data, use completed 1-minute bars timestamped at the exact end of each minute. The lab approximates fills using closing prices only. It cannot infer the order of trades within each minute. Both regular and breakout buys require a limit in this mode. Tick-by-tick price chasing is unavailable.

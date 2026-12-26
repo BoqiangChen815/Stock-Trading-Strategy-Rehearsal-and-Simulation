@@ -164,7 +164,7 @@ namespace Lab10 {
    if(view==null)return;var v=view;bool a=mode==0,b=mode==1,c=mode==2;bool live=K.Str(v,"mode")=="A",finished=K.Is(v,"finish"),ended=K.Is(v,"ended");
    for(int j=0;j<3;j++)K.Select(modes[j],mode==j);
    scenario.Visible=c;edit.Visible=c;demo.Visible=c;load.Visible=b;saveFeed.Visible=a;
-   feed.SetBounds(c?689:104,11,c?root.Width-724:246,32);feed.Text=c?"示范只加载，不自动播放":b?(csv.Length==0?"内置 · SOXL 真实成交采样":"已选 CSV · 载入后回放"):"OpenD 只读 · 每约 7 秒采样";
+   feed.SetBounds(c?689:104,11,c?root.Width-724:246,32);feed.Text=c?"示范只加载，不自动播放":b?(csv.Length==0?"内置模拟数据 · SOXL":"已选 CSV · 载入后回放"):"OpenD 只读 · 每约 7 秒采样";
    apply.Text=a?"连接行情":b?"载入回放":"载入场景";apply.BackColor=dirty?K.Orange:K.Layer;apply.ForeColor=dirty?K.Base:K.White;
    demo.Enabled=!dirty&&K.Is(v,"demo");saveFeed.Enabled=live&&K.D(v["samples"])>=2;
    symbol.Enabled=!b||csv.Length>0;
@@ -189,7 +189,7 @@ namespace Lab10 {
   }
   void Save(bool samples){Modal(()=>{var ret=Do(new{op="export",kind=samples?"csv":"report"});if(ret!=null)K.Save(this,K.Str(ret,"content"),samples);});}
   void LoadHistory(){
-   if(csv.Length!=0&&MessageBox.Show(this,"恢复内置 SOXL 历史样本？选「否」可选择另一份 CSV。","历史来源",MessageBoxButtons.YesNo)==DialogResult.Yes){csv="";Pending();return;}
+   if(csv.Length!=0&&MessageBox.Show(this,"恢复内置 SOXL 模拟回放？选「否」可选择另一份 CSV。","历史来源",MessageBoxButtons.YesNo)==DialogResult.Yes){csv="";Pending();return;}
    using(var d=new OpenFileDialog{Title="选择单标的行情 CSV  ·  time,price 或 time,symbol,price 或 1 分钟 OHLC",Filter="历史行情 (*.csv)|*.csv"}){
     if(d.ShowDialog(this)!=DialogResult.OK)return;
     if(new FileInfo(d.FileName).Length>900000)throw new Exception("CSV 不应超过 900 KB");

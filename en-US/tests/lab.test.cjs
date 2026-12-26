@@ -39,15 +39,33 @@ test('C: manual branch, stale sample, price guards, reset',async()=>{
  await l.advance();a.equal(l.view().price,null);await a.rejects(l.act(buy));await l.inject(32.06,6);a.equal(l.view().price,32.06);a.equal(l.src.points.length,3);a.equal(l.view().finish,true);
  for(const str of ['1,3\n2,3','0,3\n0,5','0,-\n1,3','0,2\n5,NaN','0,20\n-1,3'])await a.rejects(fresh('custom',{text:str}));
 });
+test('B: teaching ticks are synthetic and CSV replay stays independent',async()=>{
+ const lab=await fresh(null,{mode:'B'}),s=lab.src;
+ a.match(lab.export(),/Disclaimer.*No investment advice/);
+ a.equal(s.synthetic,true);a.equal(s.symbol,'SOXL');a.equal(s.points.length,25);
+ a.match(s.name,/Synthetic replay/);a.match(s.hint,/Synthetic prices/);a.match(lab.export(),/Synthetic replay/);
+ const start=Date.parse('2026-12-14T10:00:00-05:00');
+ for(const [i,p] of s.points.entries()){
+  a.equal(p.at,start+i*4000);a.equal(p.time,s.points[0].time+i*4000);
+ }
+ a.equal(s.points[1].price,30.01);
+ const cross=s.points.findIndex(p=>p.price>30.10);
+ a.ok(cross>0&&s.points.slice(cross+1).some(p=>p.price<29.80));
+ const text='time,symbol,price\n2026-12-14T14:40:00Z,SOXS,20\n2026-12-14T14:40:07Z,SOXS,21';
+ const csv=await fresh(null,{mode:'B',text});
+ a.ok(!csv.src.synthetic);a.doesNotMatch(csv.src.name,/Synthetic replay/);a.doesNotMatch(csv.src.hint,/Synthetic prices/);
+ a.equal(csv.view().symbol,'SOXS');a.equal(csv.view().count,2);a.equal(csv.view().price,20);
+ await csv.advance();a.equal(csv.view().time,'09:40:07');a.equal(csv.view().price,21);
+});
 for(const speed of [1,5,10,30])test('B: built-in replay clock, speed x'+speed,async()=>{
- const l=await fresh(null,{mode:'B'});a.equal(l.view().price,31.3277);a.equal(l.view().count,25);a.equal(l.view().time,'15:50:25');a.equal(l.rows.length,1);await l.progress(1000,speed);a.equal(l.index,l.src.points.filter(p=>p.time<=l.src.points[0].time+speed*1000).length-1);
- await finish(l);a.equal(l.view().price,31.2401);a.equal(l.view().time,'15:51:18');
+ const l=await fresh(null,{mode:'B'});a.equal(l.view().price,30.00);a.equal(l.view().count,25);a.equal(l.view().time,'10:00:00');a.equal(l.rows.length,1);await l.progress(1000,speed);a.equal(l.index,l.src.points.filter(p=>p.time<=l.src.points[0].time+speed*1000).length-1);
+ await finish(l);a.equal(l.view().price,30.12);a.equal(l.view().time,'10:01:36');
 });
 test('B: group samples by minute without peeking and repeat with a clean ledger',async()=>{
  const s=new Session(no);const setup={op:'setup',options:{mode:'B'}};
  await s.send(setup);await s.send({op:'act',body:buy});const part=(await s.send({op:'bar'})).view;
- a.match(part.time,/15:50:/);a.equal(part.quantity,1);a.ok(part.index>3&&!part.finish);
- const last=(await s.send({op:'bar'})).view;a.equal(last.finish,true);a.equal(last.price,31.2401);
+ a.equal(part.time,'10:00:56');a.equal(part.quantity,1);a.equal(part.index,14);a.equal(part.finish,false);
+ const last=(await s.send({op:'bar'})).view;a.equal(last.finish,true);a.equal(last.price,30.12);
  const again=(await s.send(setup)).view;a.equal(again.index,0);a.equal(again.quantity,0);a.equal(again.records.length,0);a.match(s.lab.export(),/Shares 1/);s.close();
 });
 test('B: OHLC uses close only; high/low never imply a fill or a chase',async()=>{
@@ -74,7 +92,7 @@ test('A: consent gate + no poll until confirmed + serialized polls + disconnect 
  const setup=(mode,consent)=>s.send({op:'setup',options:{mode},consent});
  await setup('B');await setup('C');a.equal((await setup('A')).ok,false);a.equal(seen,0);await setup('A','QUOTES_ONLY');await tick();a.equal(seen,1);a.equal(polls,1);t+=9000;await s.send({op:'view'});a.equal(polls,1);
  resolve(quote(t));await tick();a.equal(s.lab.view().price,30);await s.send({op:'view'});a.equal(polls,1);t+=7000;await s.send({op:'view'});a.equal(polls,2);
- await setup('B');a.equal(closed,1);resolve(quote(t));await tick();a.equal(s.lab.view().mode,'B');a.equal(s.lab.view().price,31.3277);a.match(s.lab.export(),/Previous runs in this window/);s.close();
+ await setup('B');a.equal(closed,1);resolve(quote(t));await tick();a.equal(s.lab.view().mode,'B');a.equal(s.lab.view().price,30.00);a.match(s.lab.export(),/Previous runs in this window/);s.close();
 });
 test('A: feed errors pause new submissions and three failures disconnect',async()=>{
  let t=Date.parse(stamps.OVERNIGHT),n=0,closed=0;

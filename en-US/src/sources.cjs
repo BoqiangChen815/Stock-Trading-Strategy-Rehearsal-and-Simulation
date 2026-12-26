@@ -2,7 +2,7 @@
 // Only immutable samples and in-memory user data. No file path is accepted over the wire.
 const {symbol:checkSymbol}=require('../lib/policy.cjs');
 const {windowAt}=require('../lib/us-session.cjs');
-const recorded=require('../data/soxl-sample.json');
+const replay=require('../data/synthetic-replay.json');
 const MIN=60000, BASE=Date.parse('2026-12-14T14:30:00Z'), START=BASE+60*MIN;
 const num=n=>Number.isFinite(n)&&n>0&&n<=100000;
 const et=new Intl.DateTimeFormat('en-GB',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
@@ -94,8 +94,12 @@ function custom(text){
 }
 function history(text,sym){
  if(!text){
-  const t=Date.parse(recorded.firstET.replace(' ','T')+'-05:00');
-  return {symbol:'SOXL',name:'SOXL · Dec 15, 2026, 15:50:25 ET · 25 ticks',points:recorded.series.map(([ms,price])=>({time:anchor(t)+ms,at:t+ms,price})),barsOnly:false};
+  const start=Date.parse(replay.start),base=anchor(start),symbol=checkSymbol(replay.symbol);
+  const points=replay.prices.map((price,i)=>{
+   const ms=i*replay.intervalMs;
+   return {time:base+ms,at:start+ms,price};
+  });
+  return {symbol,name:`Synthetic replay · ${symbol} · ${clock(start)} ET · ${points.length} ticks`,points,barsOnly:false,synthetic:replay.synthetic};
  }
  const all=lines(text), head=all.shift().toLowerCase().replaceAll(' ','');
  const barsOnly=head==='time,open,high,low,close', hasSymbol=head==='time,symbol,price';
@@ -120,7 +124,7 @@ function prepare(options){
  must(['C','B','A'].includes(mode),'Unknown data source.');
  if(mode==='A')return {mode,symbol,model:'normal',shares:0,points:[],rows:[],name:'OpenD read-only · '+symbol,hint:'Only fresh ticks count. No orders are queued during a pause. Reconnect after a session change or a long outage.'};
  if(mode==='B'){
-  const h=history(text,symbol);return {mode,...h,shares:0,model:'normal',rows:[],hint:h.barsOnly?'Replay uses closing prices only. Tick order within each bar is unknown. Enter a buy limit. Price chasing is unavailable.':'Sampled trades omit order book data. After the first tick, enter a limit or leave it blank for Plan C.'};
+  const h=history(text,symbol);return {mode,...h,shares:0,model:'normal',rows:[],hint:h.synthetic?'Synthetic prices every 4 seconds. SOXL is a label only. Enter a buy limit or leave it blank for Plan C.':h.barsOnly?'Replay uses closing prices only. Tick order within each bar is unknown. Enter a buy limit. Price chasing is unavailable.':'Sampled trades omit order book data. After the first tick, enter a limit or leave it blank for Plan C.'};
  }
  const lesson=lessons.find(x=>x.id===id);must(lesson,'Unknown scenario.');
  const points=id==='custom'?custom(text):scenario(id);

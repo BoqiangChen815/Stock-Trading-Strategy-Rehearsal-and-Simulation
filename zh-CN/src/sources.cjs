@@ -2,7 +2,7 @@
 // Only immutable samples and in-memory user data. No file path is accepted over the wire.
 const {symbol:checkSymbol}=require('../lib/policy.cjs');
 const {windowAt}=require('../lib/us-session.cjs');
-const recorded=require('../data/soxl-sample.json');
+const replay=require('../data/synthetic-replay.json');
 const MIN=60000, BASE=Date.parse('2026-12-14T14:30:00Z'), START=BASE+60*MIN;
 const num=n=>Number.isFinite(n)&&n>0&&n<=100000;
 const et=new Intl.DateTimeFormat('en-GB',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
@@ -94,8 +94,12 @@ function custom(text){
 }
 function history(text,sym){
  if(!text){
-  const t=Date.parse(recorded.firstET.replace(' ','T')+'-05:00');
-  return {symbol:'SOXL',name:'SOXL · 2026-12-15 美东 15:50:25 起 · 25 笔采样',points:recorded.series.map(([ms,price])=>({time:anchor(t)+ms,at:t+ms,price})),barsOnly:false};
+  const start=Date.parse(replay.start),base=anchor(start),symbol=checkSymbol(replay.symbol);
+  const points=replay.prices.map((price,i)=>{
+   const ms=i*replay.intervalMs;
+   return {time:base+ms,at:start+ms,price};
+  });
+  return {symbol,name:`模拟回放 · ${symbol} · 美东 ${clock(start)} 起 · ${points.length} 笔`,points,barsOnly:false,synthetic:replay.synthetic};
  }
  const all=lines(text), head=all.shift().toLowerCase().replaceAll(' ','');
  const barsOnly=head==='time,open,high,low,close', hasSymbol=head==='time,symbol,price';
@@ -120,7 +124,7 @@ function prepare(options){
  must(['C','B','A'].includes(mode),'未知数据来源');
  if(mode==='A')return {mode,symbol,model:'normal',shares:0,points:[],rows:[],name:'OpenD 只读采样 · '+symbol,hint:'仅以新鲜逐笔演练。暂停后不补发；时段变化或长时间中断，请重新连接。'};
  if(mode==='B'){
-  const h=history(text,symbol);return {mode,...h,shares:0,model:'normal',rows:[],hint:h.barsOnly?'按收盘价近似，不反推分钟内顺序。仅可手填买价，不作追价精度验证。':'历史成交采样，非完整盘口；首笔就绪后可先填限价或留空练习方案 C。'};
+  const h=history(text,symbol);return {mode,...h,shares:0,model:'normal',rows:[],hint:h.synthetic?'每 4 秒一笔模拟价格，SOXL 仅用作演练标记。买入可填限价或留空练习方案 C。':h.barsOnly?'按收盘价近似，不反推分钟内顺序。仅可手填买价，不作追价精度验证。':'历史成交采样，非完整盘口；首笔就绪后可先填限价或留空练习方案 C。'};
  }
  const lesson=lessons.find(x=>x.id===id);must(lesson,'无此场景');
  const points=id==='custom'?custom(text):scenario(id);

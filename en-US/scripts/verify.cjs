@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const root=path.resolve(__dirname,'..');
 const allowed=[
  'TradingSys-Lab10.exe','README.md','docs/ACCEPTANCE.md','docs/FEED.md','docs/FILLS.md',
- 'data/soxl-sample.json','feed/read_quotes.py','scripts/build.ps1','scripts/verify.cjs',
+ 'data/synthetic-replay.json','feed/read_quotes.py','scripts/build.ps1','scripts/verify.cjs',
  ...['Kit.cs','Main.cs','Lab.cs','Lab10.ico'].map(f=>'ui/'+f),
  ...['quotes','broker','lab','sources','bridge'].map(f=>`src/${f}.cjs`),
  ...['engine','chase','strategy','us-session','extended','policy','original/breakout-one','original/buy-one','original/lower-low','original/stop-one','original/trailing-close','original/trailing-stop'].map(f=>`lib/${f}.cjs`),

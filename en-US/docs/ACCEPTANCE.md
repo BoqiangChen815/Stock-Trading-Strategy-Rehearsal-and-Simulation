@@ -2,7 +2,24 @@
 
 The offline suite checks the local simulation engine, the Windows desktop interface, unusual order responses, mock quotes, and process isolation. The lab excludes the Preview.9 trading gateway, persistent runtime store, tokens, port listeners, launchers, and user records. The only external data path is the local quote reader, which requires explicit approval in A Live quotes.
 
-## English build results
+## Current verification results
+
+With the synthetic replay in place, both editions passed 53 Node.js tests, 21 offline Python tests and 426 Windows desktop checks each. The two editions matched across 621 frames covering 18 scenarios and the built-in replay. These checks used no live quotes.
+
+## Checking the current built-in replay
+
+Open B Replay, keep the default data source, click **Load replay**, and confirm. The file `data/synthetic-replay.json` contains 25 hand-written synthetic ticks. SOXL is only a display label.
+
+| Action | Expected result |
+| --- | --- |
+| Inspect the first tick | The simulated clock reads 10:00:00 Eastern time on December 14, 2026. The price is $30.00. |
+| Click Step once | The clock advances 4 seconds to 10:00:04. The price is $30.01. |
+| Reset and click Next minute twice | The first click stops at 10:00:56. The second reaches the final tick at 10:01:36, priced at $30.12. The path spans 96 seconds. |
+| Import a CSV, then restore the built-in replay | Check the imported symbol and prices first. After restoring the default and reloading, the synthetic path should reappear. |
+
+## Earlier English build results
+
+These figures describe Preview.10 **before the built-in replay changed**. Use the commands below to verify the current package.
 
 The English Preview.10 build passed all 52 Node.js tests and all 21 offline Python tests. The desktop check ran in a hidden Windows Forms window and passed 425 checks across six rendered views. These checks used no live quote connection.
 
@@ -18,7 +35,7 @@ The original verification did not connect to a live OpenD instance, start a user
 
 | Component | Original results |
 | --- | --- |
-| Reused code and data | At packaging, all 12 files in `lib/` matched the published Preview.9 files byte for byte. They included the engine, strategy, price chasing, session and support modules, and six original modules. The recorded market sample also matched the source evidence byte for byte. |
+| Reused code and data | At packaging, all 12 files in `lib/` matched the published Preview.9 files byte for byte. They included the engine, strategy, price chasing, session and support modules, and six original modules. |
 | Node.js 26.14.0 | 52 of 52 tests passed, covering 18 local broker checks and 34 application checks. Feed integration used an injected mock reader. |
 | Python 3.13 | 21 of 21 tests passed in the local quote environment. A mock SDK handled session checks, missing and stale data, failures, output noise, EOF, and resource cleanup. The suite blocked network access and real SDK imports. The actual SDK review was limited to interface source code. |
 | Windows desktop | A hidden native window passed 425 checks. Six rendered views covered layout, control bounds, dragging the stop tag, changing a stop, Plan C, buying and selling, replay, and manual price input. |
@@ -42,7 +59,7 @@ The engine retains the baseline session restrictions. The lab maps incoming samp
 
 ## Repeating the offline checks
 
-Use PowerShell from the lab's project root. For an unpacked release with `RELEASE-MANIFEST.json`, start by checking the original package files before rebuilding or editing anything.
+Open PowerShell in the English edition’s folder. For an unpacked release with `RELEASE-MANIFEST.json`, start by checking the original package files before rebuilding or editing anything.
 
 ```powershell
 node .\scripts\verify.cjs

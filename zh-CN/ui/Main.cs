@@ -5,6 +5,8 @@ using System.IO;
 using System.Windows.Forms;
 using Map=System.Collections.Generic.Dictionary<string,object>;
 [assembly:System.Reflection.AssemblyTitle("TradingSys 策略演练")]
+[assembly:System.Reflection.AssemblyCopyright("Copyright (c) 2026 BoqiangChen815")]
+[assembly:System.Reflection.AssemblyMetadata("SPDX-License-Identifier","MIT OR GPL-3.0-only")]
 [assembly:System.Reflection.AssemblyVersion("2.0.0.10")]
 [assembly:System.Reflection.AssemblyInformationalVersion("2.0.0-preview.10")]
 namespace Lab10 {
@@ -33,7 +35,9 @@ namespace Lab10 {
    Must(seen>0&&seen<29.8,"drag down");SetStop(seen);Must(K.D(view["stop"])==seen,"price stop update");
    scenario.SelectedIndex=ids.IndexOf("mix");Setup(false);Do(new{op="demo"});Do(new{op="play",ms=1500,speed=30});SaveShot(folder,"mix");
    scenario.SelectedIndex=ids.IndexOf("order");Setup(false);limit.Text="30.05";Trade("buy");Do(new{op="step"});Must(K.D(view["quantity"])==1,"1 share");limit.Clear();Trade("sell-all");Do(new{op="step"});Must(K.D(view["quantity"])==0&&K.Arr(view,"trades").Length==2,"close");
-   Choose(1);Setup(false);Must(K.Str(view,"mode")=="B"&&K.D(view["count"])==25&&!K.Is(view,"demo"),"history");Do(new{op="play",ms=1400,speed=30});SaveShot(folder,"history");
+   Choose(1);Setup(false);Must(K.Str(view,"mode")=="B"&&K.D(view["count"])==25&&!K.Is(view,"demo"),"history");
+   Must(K.D(view["price"])==30&&K.Str(view,"time")=="10:00:00"&&K.Str(view,"name").Contains("模拟回放"),"synthetic replay origin");
+   Do(new{op="play",ms=1400,speed=30});SaveShot(folder,"history");
    Choose(2);scenario.SelectedIndex=ids.IndexOf("custom");Setup(false);Do(new{op="inject",price=31.25,seconds=5});Must(K.D(view["price"])==31.25,"custom");
    scenario.SelectedIndex=ids.IndexOf("low5");Setup(false);Do(new{op="demo"});Period(5);ClientSize=new Size(1020,605);SaveShot(folder,"small");
    Choose(0);Must(dirty&&!buy.Enabled&&!play.Enabled&&K.Str(view,"mode")=="C","selecting A does not activate feed");

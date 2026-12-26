@@ -2,6 +2,10 @@
 
 Practice orders, stops, and breakouts with simulated funds on your PC. All orders and positions stay in memory. The lab never reads your moomoo account or sends orders to a broker. It starts offline.
 
+## Disclaimer
+
+This lab is for education and practice only. It provides no investment advice. Even with read-only live quotes, all orders and fills are simulated locally. Hypothetical results cannot predict returns. Real trading can lead to losses. Check the provider’s terms before using or sharing third-party market data.
+
 ## Your first run
 
 1. Open TradingSys-Lab10.exe in the lab folder. Keep the other files and folders alongside it. You can start without OpenD or an account.
@@ -60,7 +64,9 @@ Once you have two distinct trades, click Save ticks to create a CSV for B Replay
 
 ## B Replay
 
-Select B Replay, click Load replay, and confirm. The built-in SOXL sample contains 25 OpenD trade observations over about 53 seconds, starting at 15:50:25.606 Eastern time on December 15, 2026. Use it for manual orders, breakouts, and pausing. For longer lower-low setups, use C Scenarios or import a longer sample.
+Select B Replay, click Load replay, and confirm. The built-in replay uses 25 hand-written synthetic ticks. SOXL is just a display label. The simulated clock runs from 10:00:00 to 10:01:36 Eastern time on December 14, 2026, with one tick every 4 seconds over 96 seconds. The first price is $30.00 and the last is $30.12. The prices are fictional and do not describe how SOXL traded.
+
+Use this short path for manual orders, breakouts, and pausing. For longer lower low exercises, use C Scenarios or import a longer sample that you have permission to use.
 
 Step advances by one sample. Next minute processes the remaining samples in the minute containing the next tick, in order, up to 300 at a time. Click again to continue a dense minute. For one-minute bars it advances one bar.
 
@@ -74,7 +80,7 @@ Click Import CSV and choose a UTF-8 comma-separated file for one symbol. Use 2 t
     time,price
     time,open,high,low,close
 
-Use 13-digit Unix milliseconds or ISO timestamps with a time zone, such as 2026-12-15T15:50:25.606-05:00. If the file omits the symbol, enter it in the app. Otherwise the file determines the symbol. Verify your data before using it.
+Use 13-digit Unix milliseconds or ISO timestamps with a time zone, such as 2026-12-14T10:00:04-05:00. If the file omits the symbol, enter it in the app. Otherwise the file determines the symbol. Verify your data before using it.
 
 For OHLC data, supply completed one-minute bars timestamped at the end of each minute. The lab uses each close as an approximate trade sample. It cannot infer the sequence of intraminute highs and lows. Enter a limit on buys in this mode. Testing tick-by-tick price chasing requires individual trades.
 
@@ -116,3 +122,7 @@ If you have the source files only, open PowerShell in the project root and run t
     .\TradingSys-Lab10.exe
 
 For technical details, see docs/FILLS.md for matching rules, docs/FEED.md for the read-only quote protocol, and docs/ACCEPTANCE.md for offline checks.
+
+## Copyright and licensing
+
+Copyright (c) 2026 BoqiangChen815. You may use, modify and redistribute this project under your choice of MIT or GNU GPL version 3 only. The software comes without warranty. See LICENSE, LICENSE-MIT and LICENSE-GPL-3.0 in the project root for the full terms. External market data is subject to separate terms.

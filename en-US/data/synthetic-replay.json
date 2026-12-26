@@ -1,0 +1,14 @@
+{
+  "synthetic": true,
+  "source": "Hand-authored teaching path. SOXL is a display label only. No recorded market data.",
+  "symbol": "SOXL",
+  "start": "2026-12-14T10:00:00-05:00",
+  "intervalMs": 4000,
+  "prices": [
+    30.00, 30.01, 30.04, 30.08, 30.10,
+    30.14, 30.16, 30.21, 30.17, 30.09,
+    30.02, 29.94, 29.87, 29.80, 29.75,
+    29.71, 29.74, 29.81, 29.89, 29.96,
+    30.04, 30.08, 30.13, 30.15, 30.12
+  ]
+}

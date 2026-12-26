@@ -165,7 +165,7 @@ namespace Lab10 {
    if(view==null)return;var v=view;bool a=mode==0,b=mode==1,c=mode==2;bool live=K.Str(v,"mode")=="A",finished=K.Is(v,"finish"),ended=K.Is(v,"ended");
    for(int j=0;j<3;j++)K.Select(modes[j],mode==j);
    scenario.Visible=c;edit.Visible=c;demo.Visible=c;load.Visible=b;saveFeed.Visible=a;
-   feed.SetBounds(c?698:104,11,c?root.Width-733:245,32);feed.Text=c?"Demos start paused. Select Play to begin.":b?(csv.Length==0?"Built-in sample  ·  SOXL trades":"CSV selected  ·  Load to replay"):"Read-only OpenD  ·  About every 7 sec";
+   feed.SetBounds(c?698:104,11,c?root.Width-733:245,32);feed.Text=c?"Demos start paused. Select Play to begin.":b?(csv.Length==0?"Synthetic replay  ·  SOXL":"CSV selected  ·  Load to replay"):"Read-only OpenD  ·  About every 7 sec";
    apply.Text=a?"Connect":b?"Load replay":"Load scenario";apply.BackColor=dirty?K.Orange:K.Layer;apply.ForeColor=dirty?K.Base:K.White;
    demo.Enabled=!dirty&&K.Is(v,"demo");saveFeed.Enabled=live&&K.D(v["samples"])>=2;
    symbol.Enabled=!b||csv.Length>0;
@@ -190,7 +190,7 @@ namespace Lab10 {
   }
   void Save(bool samples){Modal(()=>{var ret=Do(new{op="export",kind=samples?"csv":"report"});if(ret!=null)K.Save(this,K.Str(ret,"content"),samples);});}
   void LoadHistory(){
-   if(csv.Length!=0&&MessageBox.Show(this,"Restore the built-in SOXL sample?\nSelect No to choose another CSV file.","Replay source",MessageBoxButtons.YesNo)==DialogResult.Yes){csv="";Pending();return;}
+   if(csv.Length!=0&&MessageBox.Show(this,"Restore the synthetic SOXL replay?\nSelect No to choose another CSV file.","Replay source",MessageBoxButtons.YesNo)==DialogResult.Yes){csv="";Pending();return;}
    using(var d=new OpenFileDialog{Title="Choose a single-symbol CSV  ·  time,price or time,symbol,price or 1-minute OHLC",Filter="Historical data (*.csv)|*.csv"}){
     if(d.ShowDialog(this)!=DialogResult.OK)return;
     if(new FileInfo(d.FileName).Length>900000)throw new Exception("The CSV file must be 900 KB or smaller.");

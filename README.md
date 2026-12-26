@@ -6,16 +6,20 @@
 
 Practice entries, cancellations, breakouts and stops against the same price path. Compare the signal, the order and the simulated fill one tick at a time. Both editions start offline and keep orders in memory.
 
-**[下载中英双版本 Windows 压缩包 · Download both Windows editions](https://github.com/BoqiangChen815/Stock-Trading-Strategy-Rehearsal-and-Simulation/releases/download/v2.0.0-preview.10/TradingSys-Strategy-Lab-Preview.10-Windows-x64.zip)**
+**[下载中英双版本 Windows 压缩包 · Download both Windows editions](https://github.com/BoqiangChen815/Stock-Trading-Strategy-Rehearsal-and-Simulation/releases/download/v2.0.0-preview.10.1/TradingSys-Strategy-Lab-Preview.10-Windows-x64.zip)**
 
 | 语言 / Language | 策略与参数 / Strategies and settings | 使用手册 / User guide | 源码 / Source |
 | --- | --- | --- | --- |
 | 简体中文 | [策略与参数详解](docs/strategies.zh-CN.md) | [使用说明](zh-CN/README.md) | [中文版](zh-CN/) |
 | English | [Strategy and parameter guide](docs/strategies.en-US.md) | [Getting started](en-US/README.md) | [English edition](en-US/) |
 
+**[免责声明 · Disclaimer](DISCLAIMER.md)**　仅供教学和模拟练习，不构成投资建议。模拟结果不能预测收益，真实交易可能亏损。
+
+For education and practice only. No investment advice. Simulated results cannot predict returns, and real trading can lead to losses.
+
 ## 快速开始
 
-1. 在 [Releases](https://github.com/BoqiangChen815/Stock-Trading-Strategy-Rehearsal-and-Simulation/releases/tag/v2.0.0-preview.10) 下载以 **Windows-x64.zip** 结尾的文件，完整解压。GitHub 自动生成的源码包需要自行编译。
+1. 在 [Releases](https://github.com/BoqiangChen815/Stock-Trading-Strategy-Rehearsal-and-Simulation/releases/tag/v2.0.0-preview.10.1) 下载以 **Windows-x64.zip** 结尾的文件，完整解压。GitHub 自动生成的源码包需要自行编译。
 2. 打开 `zh-CN/TradingSys-Lab10.exe`。首次进入 C 场景实验，点「加载示范」和「播放」。第 04 题演示追价硬顶，故意不成交。想看买入与卖出，请选 01–03。
 3. 在压缩包的 `docs` 文件夹双击 `strategies.zh-CN.html` 打开离线指南。重置或关闭前，先导出想保留的报告。
 
@@ -25,7 +29,7 @@ Practice entries, cancellations, breakouts and stops against the same price path
 
 ## Quick start
 
-1. Download the file ending in **Windows-x64.zip** from [Releases](https://github.com/BoqiangChen815/Stock-Trading-Strategy-Rehearsal-and-Simulation/releases/tag/v2.0.0-preview.10). Extract the entire folder. GitHub's automatic source archives require a local build.
+1. Download the file ending in **Windows-x64.zip** from [Releases](https://github.com/BoqiangChen815/Stock-Trading-Strategy-Rehearsal-and-Simulation/releases/tag/v2.0.0-preview.10.1). Extract the entire folder. GitHub's automatic source archives require a local build.
 2. Open `en-US/TradingSys-Lab10.exe`. In C Scenarios, select **Load demo**, then **Play**. Exercise 04 deliberately leaves orders unfilled to demonstrate the price cap. Select 01–03 to see a buy and a sale.
 3. Open `docs/strategies.en-US.html` for the offline strategy guide. Export any reports you want to keep before resetting or closing the app.
 
@@ -38,7 +42,7 @@ Both editions require 64-bit Windows, .NET Framework 4.8 and 64-bit Node.js 22 o
 | 模式 / Mode | 演练内容 | Try it |
 | --- | --- | --- |
 | A · 实时行情 / Live quotes | 只读采样、过期报价与断线处理 | Observe read-only ticks, stale quotes and disconnections. |
-| B · 历史回放 / Replay | 内置 SOXL 样本、逐笔或分钟 CSV | Replay the built-in SOXL sample or import ticks and one-minute bars. |
+| B · 历史回放 / Replay | 25 条合成价格，或自行导入逐笔、分钟线 CSV | Replay 25 synthetic ticks, or import your own tick or minute-bar CSV. |
 | C · 场景实验 / Scenarios | 11 项练习、8 种异常场景及自定义路径 | Work through 11 exercises, 8 fault scenarios and a custom path. |
 
 ## 编译与核对 · Build and verify
@@ -60,6 +64,16 @@ node --test --test-concurrency=1 .\tests\broker.test.cjs .\tests\lab.test.cjs
 | 可选行情 / Optional quote feed | [只读行情](zh-CN/docs/FEED.md) | [Read-only quotes](en-US/docs/FEED.md) |
 | 离线验收 / Offline checks | [复查步骤](zh-CN/docs/ACCEPTANCE.md) | [Test instructions](en-US/docs/ACCEPTANCE.md) |
 
-> 程序不会向券商下单。样本可能缺失，撮合没有模拟真实盘口队列、费用或滑点。示例用于理解程序行为。
->
-> The lab sends no orders to a broker. Samples can miss trades, and the model omits exchange queues, fees and slippage. Examples demonstrate software behavior only.
+## 数据来源 · Data sources
+
+B 模式的内置回放使用 [25 条人工编写的模拟价格](zh-CN/data/synthetic-replay.json)，每 4 秒一条，共 96 秒。SOXL 仅为示例标签。C 模式同样使用合成数据。程序不向券商发单。只有在你确认后，A 模式才会读取本机 OpenD 的行情。
+
+Mode B uses [25 synthetic ticks](en-US/data/synthetic-replay.json) spaced four seconds apart over 96 seconds. SOXL is a display label. Mode C also uses synthetic data. The lab never sends orders to a broker. Mode A reads local OpenD quotes only after confirmation.
+
+## 双许可证 · Dual licensing
+
+**`MIT OR GPL-3.0-only`**　·　Copyright (c) 2026 BoqiangChen815
+
+你可以选择 [MIT](LICENSE-MIT) 或 [GNU GPL 第 3 版](LICENSE-GPL-3.0) 中的一种，按所选许可证的条款使用、修改和分发本项目。中英文两版适用相同的[授权说明](LICENSE)。外部行情、用户导入的数据及第三方软件各自适用其原有条款。
+
+Choose either the [MIT License](LICENSE-MIT) or the [GNU General Public License, version 3 only](LICENSE-GPL-3.0). The same [licensing terms](LICENSE) apply to both editions. Third-party software, external market data and user imports remain subject to their own terms.

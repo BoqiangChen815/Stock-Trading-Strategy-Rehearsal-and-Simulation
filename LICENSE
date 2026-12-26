@@ -1,0 +1,32 @@
+Stock Trading Strategy Rehearsal and Simulation
+Copyright (c) 2026 BoqiangChen815
+
+SPDX-License-Identifier: MIT OR GPL-3.0-only
+
+You may use, modify and distribute this project under either of the
+following licenses, at your option.
+
+  1. MIT License (LICENSE-MIT)
+  2. GNU General Public License, version 3 only (LICENSE-GPL-3.0)
+
+Choose one license and follow its terms. This choice applies to the
+original code, documentation, artwork and synthetic examples in both
+language editions unless a file states otherwise. The Windows package
+includes the corresponding source code and build scripts.
+
+Third-party software, services, trademarks and external market data
+remain subject to their own terms. These licenses grant no rights to
+market data supplied through OpenD or imported by a user.
+
+股票交易策略演练与模拟
+
+你可自行选择下列一份许可证，按其条款使用、修改和分发本项目。
+
+  1. MIT 许可证（全文见 LICENSE-MIT）
+  2. GNU 通用公共许可证，仅第 3 版（全文见 LICENSE-GPL-3.0）
+
+除另有标注的文件外，这一选择适用于中英文两版的原创代码、文档、图形和
+合成示例。Windows 发布包随附对应的源代码和构建脚本。
+
+第三方软件、服务、商标和外部市场数据各自适用相应条款。上述许可证不授予
+通过 OpenD 获取的行情或用户导入数据的使用或再分发权。
