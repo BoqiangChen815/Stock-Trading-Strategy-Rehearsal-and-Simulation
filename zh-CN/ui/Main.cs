@@ -5,7 +5,7 @@ using System.IO;
 using System.Windows.Forms;
 using Map=System.Collections.Generic.Dictionary<string,object>;
 [assembly:System.Reflection.AssemblyTitle("TradingSys 策略演练")]
-[assembly:System.Reflection.AssemblyCopyright("Copyright (c) 2026 BoqiangChen815")]
+[assembly:System.Reflection.AssemblyCopyright("Copyright (c) 2026 BoqiangTardis")]
 [assembly:System.Reflection.AssemblyMetadata("SPDX-License-Identifier","MIT OR GPL-3.0-only")]
 [assembly:System.Reflection.AssemblyVersion("2.0.0.10")]
 [assembly:System.Reflection.AssemblyInformationalVersion("2.0.0-preview.10")]
