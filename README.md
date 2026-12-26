@@ -1,12 +1,12 @@
 # TradingSys Strategy Lab · 交易策略演练
 
-**Preview.10**　·　Windows x64　·　简体中文 / English
+**TradingSys Strategy Lab ? Preview.10**　·　Windows x64　·　简体中文 / English
 
 用同一组行情反复演练买入、撤单、突破与止损，逐笔核对策略信号和实际模拟成交。两个版本默认离线，所有订单只在本机内存中处理。
 
 Practice entries, cancellations, breakouts and stops against the same price path. Compare the signal, the order and the simulated fill one tick at a time. Both editions start offline and keep orders in memory.
 
-**[下载中英双版本 Windows 压缩包 · Download both Windows editions](https://github.com/BoqiangChen815/TradingSys-Strategy-Lab/releases/download/v2.0.0-preview.10/TradingSys-Strategy-Lab-Preview.10-Windows-x64.zip)**
+**[下载中英双版本 Windows 压缩包 · Download both Windows editions](https://github.com/BoqiangChen815/TradeRehearsal/releases/download/v2.0.0-preview.10/TradingSys-Strategy-Lab-Preview.10-Windows-x64.zip)**
 
 | 语言 / Language | 策略与参数 / Strategies and settings | 使用手册 / User guide | 源码 / Source |
 | --- | --- | --- | --- |
@@ -15,7 +15,7 @@ Practice entries, cancellations, breakouts and stops against the same price path
 
 ## 快速开始
 
-1. 在 [Releases](https://github.com/BoqiangChen815/TradingSys-Strategy-Lab/releases/tag/v2.0.0-preview.10) 下载以 **Windows-x64.zip** 结尾的文件，完整解压。GitHub 自动生成的源码包需要自行编译。
+1. 在 [Releases](https://github.com/BoqiangChen815/TradeRehearsal/releases/tag/v2.0.0-preview.10) 下载以 **Windows-x64.zip** 结尾的文件，完整解压。GitHub 自动生成的源码包需要自行编译。
 2. 打开 `zh-CN/TradingSys-Lab10.exe`。首次进入 C 场景实验，点「加载示范」和「播放」。第 04 题演示追价硬顶，故意不成交。想看买入与卖出，请选 01–03。
 3. 在压缩包的 `docs` 文件夹双击 `strategies.zh-CN.html` 打开离线指南。重置或关闭前，先导出想保留的报告。
 
@@ -25,7 +25,7 @@ Practice entries, cancellations, breakouts and stops against the same price path
 
 ## Quick start
 
-1. Download the file ending in **Windows-x64.zip** from [Releases](https://github.com/BoqiangChen815/TradingSys-Strategy-Lab/releases/tag/v2.0.0-preview.10). Extract the entire folder. GitHub's automatic source archives require a local build.
+1. Download the file ending in **Windows-x64.zip** from [Releases](https://github.com/BoqiangChen815/TradeRehearsal/releases/tag/v2.0.0-preview.10). Extract the entire folder. GitHub's automatic source archives require a local build.
 2. Open `en-US/TradingSys-Lab10.exe`. In C Scenarios, select **Load demo**, then **Play**. Exercise 04 deliberately leaves orders unfilled to demonstrate the price cap. Select 01–03 to see a buy and a sale.
 3. Open `docs/strategies.en-US.html` for the offline strategy guide. Export any reports you want to keep before resetting or closing the app.
 
